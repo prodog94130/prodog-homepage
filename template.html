@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프로독 반려견훈련소</title>
+<meta name="claude:search" content="송파 문정동 반려견훈련소와 소수 정예 애견호텔의 홈페이지 시안. 위탁·센터·방문훈련 프로그램과 가격, 호텔 요금 계산기, 주제별 훈련 후기 검색, 훈련소장 소개, 오시는 길과 상담 연결을 담았습니다. 딥그린과 브라스 색의 따뜻하고 고급스러운 소상공인 웹사이트입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+/* VOICE occasion, hushed and warm: a small boutique training house
+   IDEA a boutique hotel corridor with only five brass-numbered doors
+   PICTURE five arched rooms, one calm sitting dog in front, lamplight
+   COLOUR deep green ground, warm ivory, brass accent, soft sage
+   TYPE Pretendard 800 display + Pretendard 400 text
+   LAYOUT hero: title block over the corridor scene on phone, side by side above 900px */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#0f1c16);--ink:light-dark(#1b2a22,#ece6da);--soft:light-dark(#5b6a61,#a9b3ab);--g:#173a2b;--g2:#21503b;--brass:#c39a55;--brass2:light-dark(#8a6a2f,#d8b577);--card:light-dark(#fff,#16261e);--line:light-dark(#e4ddd0,#2a3b32);--sage:light-dark(#e9efe8,#1a2c23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{line-height:1.12;letter-spacing:-.025em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:800}
+a{color:inherit}
+.band{padding-block:clamp(48px,6vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--soft);max-width:60ch;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:1.5px solid transparent;font-size:16px;cursor:pointer;font-family:inherit}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.nw{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--g);color:#f3ecdf;border-bottom:1px solid #2c5a45}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.02em;flex:none}
+.logo small{display:block;font-weight:500;font-size:12px;color:#c9d4cc;letter-spacing:0}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;padding:10px 12px;border-radius:8px;text-decoration:none;font-size:15px;color:#dfe7e1}
+.nav a:hover{background:#21503b;color:#fff}
+.top .btn{min-height:42px;background:var(--brass);color:#1b1608;flex:none}
+@media(max-width:900px){.top .wrap{flex-wrap:wrap;gap:0 12px}.nav{order:3;width:100%;margin:0 -6px;padding-bottom:6px}.top .btn{margin-left:auto}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="none" stroke="#c39a55" stroke-width="1.5"/><path d="M10 23V12l5 4 4-6 5 4v9" fill="none" stroke="#f3ecdf" stroke-width="2" stroke-linejoin="round"/><circle cx="21.5" cy="14" r="1.3" fill="#c39a55"/></svg>
+      <span>프로독<small>반려견훈련소 · 애견호텔</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#programs">훈련 프로그램</a><a href="#hotel">애견호텔</a><a href="#stories">후기·노하우</a><a href="#trainer">훈련소장</a><a href="#faq">자주 묻는 질문</a><a href="#visit">오시는 길</a>
+    </nav>
+    <a class="btn" href="#visit">상담 신청</a>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--g);color:#f3ecdf;padding-top:clamp(36px,5vw,72px);padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;gap:28px;align-items:end}
+@media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.hero h1{font-size:clamp(36px,5vw,60px);font-weight:800}
+.hero p{color:#cdd8d0;font-size:18px;max-width:34ch;margin:18px 0 26px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px}
+.b1{background:var(--brass);color:#1b1608}.b2{border-color:#6f8f7e;color:#f3ecdf}
+.b2:hover{background:#21503b}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin:34px 0 clamp(28px,4vw,56px);padding-top:22px;border-top:1px solid #2f5d48}
+.stats b{display:block;font-size:clamp(24px,2.6vw,32px);font-weight:800;color:#fff;letter-spacing:-.02em}
+.stats span{font-size:14px;color:#b9c7bd}
+.stats .asof{grid-column:1/-1;font-size:13px;color:#9fb0a6}
+.scene{position:relative;aspect-ratio:5/3;width:100%}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+@media(min-width:900px){.scene{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 22%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 22%);mask-composite:intersect}}
+@media(max-width:899px){.scene{margin-inline:calc(-1*max(5vw,16px));width:auto}}
+</style>
+<section class="band hero" id="home">
+  <div class="wrap">
+    <div>
+      <h1>훈련소장이 직접,<br>단 다섯 마리만.</h1>
+      <p>송파 문정동 프로독은 위탁 훈련견과 호텔 반려견을 동시에 다섯 마리까지만 받습니다. 훈련소장이 직접 훈련하고 돌봅니다.</p>
+      <div class="ctas">
+        <a class="btn b1" href="#visit">상담 신청하기</a>
+        <a class="btn b2" href="#programs">프로그램 보기</a>
+      </div>
+      <div class="stats">
+        <div><b>3,600회+</b><span>가정 방문훈련 진행</span></div>
+        <div><b>160마리+</b><span>위탁 훈련견 담당</span></div>
+        <div><b>최대 5마리</b><span>동시 수용 정원</span></div>
+        <div><b id="statPosts">479편</b><span>공개된 훈련·호텔 기록</span></div>
+        <span class="asof">2026년 12월 기준</span>
+      </div>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 140 600 360" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173a2b"/><stop offset="1" stop-color="#173a2b"/></linearGradient>
+          <linearGradient id="room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d9a6"/><stop offset="1" stop-color="#b98d4a"/></linearGradient>
+          <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f281d"/><stop offset="1" stop-color="#0b1f16"/></linearGradient>
+          <radialGradient id="glow" cx=".5" cy=".3" r=".6"><stop offset="0" stop-color="#f6dfaa" stop-opacity=".35"/><stop offset="1" stop-color="#f6dfaa" stop-opacity="0"/></radialGradient>
+          <g id="arch"><path d="M0 170V60a50 50 0 0 1 100 0v110z"/></g>
+          <g id="sit"><path d="M60 230c-6-40 2-86 26-120 10-14 8-34 4-52 18 4 34 16 44 32 22 36 30 86 24 140z" fill="currentColor"/><path d="M96 230c4-44 26-70 50-82 14 26 18 54 12 82z" fill="#000" opacity=".14"/><path d="M86 60c-6-26 4-50 26-58 22-8 46 2 54 22 6 14 2 30-8 40-10 10-26 14-40 12z" fill="currentColor"/><path d="M104 4c-10-4-22 2-26 14-4 14 0 30 8 38 6-10 12-30 18-52z" fill="#6e5236"/><path d="M160 26c10 2 22 0 30 6 4 6 0 14-8 16-8 2-16 0-22-4z" fill="currentColor"/><circle cx="188" cy="36" r="5" fill="#2a1d12"/><circle cx="146" cy="24" r="4" fill="#2a1d12"/><path d="M98 66c18 8 40 8 60 0" stroke="#173a2b" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+          <g id="lie"><ellipse cx="44" cy="152" rx="32" ry="13" fill="currentColor"/><ellipse cx="40" cy="157" rx="26" ry="6" fill="#000" opacity=".12"/><path d="M60 160h26" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><circle cx="76" cy="139" r="12" fill="currentColor"/><ellipse cx="88" cy="143" rx="8" ry="5.5" fill="currentColor"/><circle cx="95" cy="142" r="2.4" fill="#2a1d12"/><path d="M70 130c-6 2-9 10-6 18 4-4 7-10 6-18z" fill="#6e5236"/><path d="M78 140q3 2 6 0" stroke="#2a1d12" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M13 148q-10-8-4-18" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+          <g id="curl"><ellipse cx="50" cy="160" rx="34" ry="5" fill="#000" opacity=".15"/><path d="M18 158a32 26 0 0 1 64 0z" fill="currentColor"/><path d="M22 158q8-16 26-14" stroke="#000" stroke-opacity=".12" stroke-width="4" fill="none"/><circle cx="34" cy="148" r="12" fill="currentColor"/><path d="M26 140c-5 3-6 11-2 16 3-5 4-10 2-16z" fill="#6e5236"/><path d="M33 150q3 2 6 0" stroke="#2a1d12" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M80 156q8-4 4-14" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+        </defs>
+        <rect width="600" height="500" fill="url(#wall)"/>
+        <g id="rooms"></g>
+        <rect y="388" width="600" height="112" fill="url(#floor)"/>
+        <path d="M0 388H600" stroke="#c39a55" stroke-opacity=".5"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+.prog{display:grid;gap:18px;margin-top:36px}
+@media(min-width:900px){.prog{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.pc.main{background:var(--g);color:#f3ecdf;border-color:var(--g)}
+.pc h3{font-size:24px;font-weight:800}
+.pc .tag{font-size:14px;color:var(--brass2);font-weight:700}
+.pc.main .tag{color:var(--brass)}
+.pc ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.pc.main ul,.pc.main .note{color:#d3ddd6}
+.price{display:grid;gap:8px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.pc.main .price{border-color:#2f5d48}
+.price div{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.price b{font-size:22px;font-weight:800;white-space:nowrap}
+.note{font-size:14px;color:var(--soft)}
+.sched{margin-top:40px;display:grid;gap:28px;align-items:start}
+@media(min-width:900px){.sched{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:max-content minmax(0,1fr);border-top:1px solid var(--line)}
+.tl li{display:contents}
+.tl span,.tl em{padding:10px 0;border-bottom:1px solid var(--line)}
+.tl span{font-weight:800;font-variant-numeric:tabular-nums;padding-right:22px;white-space:nowrap;color:var(--brass2)}
+.tl em{font-style:normal}
+.steps{display:grid;gap:10px;margin-top:16px}
+.steps div{background:var(--sage);border-radius:12px;padding:12px 16px}
+</style>
+<section class="band" id="programs">
+  <div class="wrap">
+    <h2>반려견과 보호자 생활에 맞는 세 가지 훈련</h2>
+    <p class="lead">짖음, 분리불안, 산책, 배변, 사회성, 공격성, 퍼피 교육까지 모든 문제행동을 다룹니다.<br>모든 프로그램은 100% 사전 예약제로 운영합니다.</p>
+    <div class="prog">
+      <article class="pc main">
+        <span class="tag">집중 교정이 필요할 때</span>
+        <h3>위탁훈련 · 1개월</h3>
+        <ul>
+          <li>훈련소장이 위탁견을 직접 훈련하고 돌봅니다</li>
+          <li>동시 입소 최대 5마리, 하루 최소 3타임 훈련</li>
+          <li>도심 생활 소음과 공원에서 실전 훈련</li>
+          <li>보호자 교육 2회 포함 (센터훈련 2회, 40만원 상당)</li>
+        </ul>
+        <div class="price">
+          <div><span>15kg 이하</span><b>170만원</b></div>
+          <div><span>15kg 초과</span><b>200만원</b></div>
+          <span class="note">정원이 적어 1달 이상 대기가 있을 수 있어요.</span>
+        </div>
+      </article>
+      <article class="pc">
+        <span class="tag">보호자와 함께 배울 때</span>
+        <h3>센터훈련 · 1시간</h3>
+        <ul>
+          <li>산책할 때 다른 반려견에게 반응하는 경우에 효과적</li>
+          <li>헬퍼독 도보, 람보와 함께 사회성 훈련</li>
+          <li>문정역에서 걸어서 3분 거리</li>
+        </ul>
+        <div class="steps">
+          <div><b>1회차</b> 센터에서 산책 훈련의 기본기 교육</div>
+          <div><b>2회차</b> 야외에서 기본기 적용 교육</div>
+          <div><b>3회차</b> 낮은 자극의 헬퍼독, 환경에서 실전 훈련</div>
+          <div><b>4회차</b> 높은 자극의 헬퍼독, 환경에서 실전 훈련</div>
+        </div>
+        <div class="price">
+          <div><span>1회</span><b>20만원</b></div>
+          <div><span>4회</span><b>70만원</b></div>
+        </div>
+      </article>
+      <article class="pc">
+        <span class="tag">문제가 집에서 일어날 때</span>
+        <h3>방문훈련 · 1시간 30분</h3>
+        <ul>
+          <li>대표 훈련사가 하루 한 가정만 방문</li>
+          <li>현관 소리 짖음, 분리불안 등 집 안 문제에 효과적</li>
+        </ul>
+        <div class="steps">
+          <div><b>1회차</b> 올바른 관계 설정과 기본기</div>
+          <div><b>2회차</b> 낮은 자극 상황에서 실전 훈련</div>
+          <div><b>3회차</b> 높은 자극 상황에서 실전과 응용</div>
+        </div>
+        <div class="price">
+          <div><span>1회</span><b>25만원</b></div>
+          <div><span>3회</span><b>70만원</b></div>
+          <span class="note">서울 기준이에요. 그 외 지역은 문의해 주세요.</span>
+        </div>
+      </article>
+    </div>
+    <div class="sched">
+      <div>
+        <h3 style="font-size:26px;font-weight:800">위탁견의 하루</h3>
+        <p class="lead">반려견은 집중력이 길지 않아 훈련을 짧게 나눠 하루 여러 번 진행합니다. 사이사이 휴식과 놀이, 위생 관리까지 훈련소장이 직접 챙깁니다.</p>
+        <p class="note">컨디션과 날씨에 따라 일정은 바뀔 수 있어요.</p>
+      </div>
+      <ol class="tl" id="tl"></ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.hotel{background:var(--g);color:#f3ecdf}
+.hotel .lead{color:#c9d5cd}
+.hf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:30px 0 40px}
+.hf div{border:1px solid #2f5d48;border-radius:14px;padding:16px 18px}
+.hf b{display:block;color:#fff;font-size:17px}
+.hf span{font-size:14.5px;color:#b9c7bd}
+.calc{display:grid;gap:0;border-radius:22px;overflow:hidden;background:#fbf8f2;color:#1b2a22}
+@media(min-width:900px){.calc{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
+.ci{padding:28px;display:grid;gap:18px}
+.ci h3{font-size:24px;font-weight:800}
+.fld{display:grid;gap:6px}
+.fld label,.fld legend{font-weight:700;font-size:15px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+input[type=date],select{font:inherit;font-size:16px;min-height:48px;padding:0 12px;border:1.5px solid #cfc6b5;border-radius:10px;background:#fff;color:#1b2a22;width:100%}
+.types{display:grid;gap:8px;border:0;padding:0;margin:0}
+.types label{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid #ddd4c3;border-radius:12px;cursor:pointer;font-weight:500}
+.types label:has(input:checked){border-color:#173a2b;background:#eef3ee}
+.types input{width:20px;height:20px;accent-color:#173a2b;flex:none}
+.types b{margin-left:auto;white-space:nowrap}
+.nights{display:flex;flex-wrap:wrap;gap:6px}
+.nights button{font:inherit;font-size:14px;min-height:44px;padding:4px 10px;border-radius:10px;border:1.5px solid #cfc6b5;background:#fff;color:#1b2a22;cursor:pointer;line-height:1.2}
+.nights button.we{background:#f4e6c8;border-color:#c39a55}
+.nights button small{display:block;font-size:12px;color:#6b5a3a}
+.cr{background:#efe6d3;padding:28px;display:flex;flex-direction:column;gap:12px}
+.cr .big{font-size:clamp(44px,6vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1;color:#173a2b}
+.cr table{width:100%;border-collapse:collapse;font-size:15px}
+.cr td{padding:8px 0;border-bottom:1px solid #dccfb3}
+.cr td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cr .note{color:#5d5442}
+.cr .btn{background:#173a2b;color:#fff;margin-top:auto}
+</style>
+<section class="band hotel" id="hotel">
+  <div class="wrap">
+    <h2>유치원 없는 100% 예약제 애견호텔</h2>
+    <p class="lead">하루 종일 여러 마리를 풀어두지 않습니다. 성향을 보고 쉬는 시간과 노는 시간을 나눠, 낯선 곳에서도 편히 쉬도록 돌봅니다.</p>
+    <div class="hf">
+      <div><b>최대 5마리 정원</b><span>소심한 아이도 무리 없이</span></div>
+      <div><b>하루 2~3회 산책</b><span>실외배변 아이도 안심</span></div>
+      <div><b>성향별 공간 분리</b><span>활발한 개와 겁 많은 개를 나눠요</span></div>
+      <div><b>전문 훈련사 케어</b><span>돌발 상황에 바로 대처</span></div>
+      <div><b>24시간 공기순환 &amp; 온도 관리</b><span>호흡기·피부 질환 예방</span></div>
+    </div>
+    <div class="calc" id="calc">
+      <div class="ci">
+        <h3>호텔 요금 미리 계산하기</h3>
+        <div class="row2">
+          <div class="fld"><label for="cin">맡기는 날</label><input type="date" id="cin"></div>
+          <div class="fld"><label for="cout">데려가는 날</label><input type="date" id="cout"></div>
+        </div>
+        <p class="note" style="margin:-6px 0 0;color:#5d5442">입실·퇴실 가능 시간: <span class="nw">오전 9시 ~ 오후 9시</span></p>
+        <fieldset class="types" id="types">
+          <legend>이용 종류</legend>
+          <label><input type="radio" name="kind" value="basic" checked>일반 호텔<b>평일 6만 · 주말 7만</b></label>
+          <label><input type="radio" name="kind" value="train">훈련 호텔 (훈련 동반)<b>9만</b></label>
+          <label><input type="radio" name="kind" value="senior">추가 케어 (치매로 인한 배변 케어, 심한 공격성 등)<b>9만</b></label>
+          <p class="note" style="margin:2px 0 0;color:#5d5442">노령견은 케어 내용에 따라 요금이 달라요. 상세 금액은 상담 때 문의해 주세요.</p>
+        </fieldset>
+        <div class="fld">
+          <span style="font-weight:700;font-size:15px">날짜별 요금 <span class="note" style="font-weight:400">· 공휴일은 날짜를 눌러 바꿔 주세요</span></span>
+          <div class="nights" id="nights"></div>
+        </div>
+      </div>
+      <div class="cr" aria-live="polite">
+        <span id="rSum" style="font-weight:700">예상 요금</span>
+        <div class="big" id="rTotal">0원</div>
+        <table><tbody id="rRows"></tbody></table>
+        <p class="note" style="margin:0">호텔 요금은 박이 아닌 일 단위예요. 맡기는 날과 데려가는 날을 모두 포함해 하루씩 계산해요. 금요일에 맡기고 토요일에 데려가시면 2일(금 6만원 + 토 7만원)이에요. 정확한 금액은 상담 때 확정됩니다.</p>
+        <a class="btn" href="https://booking.naver.com/booking/6/bizes/869392">네이버 예약으로 날짜 문의</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 16px}
+.chips button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.chips button span{opacity:.7;margin-left:4px;font-variant-numeric:tabular-nums}
+.srch{width:100%;max-width:420px;font:inherit;font-size:16px;min-height:48px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.plist{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.plist a{display:flex;flex-direction:column;gap:8px;height:100%;padding:18px 20px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none}
+.plist a:hover{border-color:var(--brass)}
+.plist b{font-weight:700;line-height:1.45}
+.plist small{color:var(--soft);font-size:13.5px;display:flex;gap:10px;margin-top:auto}
+.plist small i{font-style:normal;color:var(--brass2);font-weight:700}
+.more{margin-top:22px;background:transparent;border-color:var(--ink);color:var(--ink)}
+</style>
+<section class="band" id="stories">
+  <div class="wrap">
+    <h2>고민별로 찾아보는 훈련 후기와 노하우</h2>
+    <p class="lead">블로그에 쌓인 실제 훈련·호텔 기록을 주제별로 모았습니다. 우리 반려견과 비슷한 사례를 찾아 읽어 보세요.</p>
+    <div class="chips" id="chips" role="group" aria-label="주제 선택"></div>
+    <input class="srch" id="q" type="search" placeholder="견종, 문제행동으로 검색 (예: 푸들, 현관)" aria-label="후기 검색">
+    <ul class="plist" id="plist"></ul>
+    <p class="note" id="empty" hidden>찾는 글이 없어요. 다른 단어로 검색해 보세요.</p>
+    <button class="btn more" id="more">더 보기</button>
+  </div>
+</section>
+
+<style>
+.trainer{background:var(--sage)}
+.tw{display:grid;gap:36px;align-items:start}
+@media(min-width:900px){.tw{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+blockquote{margin:0;font-size:clamp(24px,2.8vw,32px);font-weight:800;line-height:1.3;letter-spacing:-.02em}
+blockquote::before{content:"“";display:block;color:var(--brass);font-size:64px;line-height:.6}
+.career{list-style:none;padding:0;margin:0;display:grid;border-top:1px solid var(--line)}
+.career li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:14px}
+.career li b{flex:none;width:3.2em;color:var(--brass2)}
+.dogs{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.dogs span{padding:10px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:15px}
+</style>
+<section class="band trainer" id="trainer">
+  <div class="wrap tw">
+    <div>
+      <h2 style="margin-bottom:24px">최연정 훈련소장</h2>
+      <blockquote>반려견이 현재보다 편안해지길 바라서 훈련합니다.</blockquote>
+      <p class="lead">반려견이 편안해지려면 보호자와의 관계가 먼저 바로 서야 합니다. 그래서 프로독은 문제행동 교정과 함께 보호자 교육을 반드시 진행합니다. 훈련을 통해 반려견과 보호자님 모두 현재보다 편안한 삶이 되시길 바랍니다.</p>
+      <div class="dogs"><span>헬퍼독 <b>도보</b></span><span>헬퍼독 <b>람보</b></span></div>
+    </div>
+    <ul class="career">
+      <li><b>현재</b><span>프로독 반려견훈련소 소장</span></li>
+      <li><b>경력</b><span>전 펫을부탁해 방문훈련회사 이사</span></li>
+      <li><b>경력</b><span>전 하남애견훈련소 훈련팀장</span></li>
+      <li><b>자격</b><span>한국애견협회 훈련사 자격 외 다수</span></li>
+      <li><b>강의</b><span>한국자격검정진흥원 노령견 케어 관리사 강좌 교수</span></li>
+      <li><b>실적</b><span>방문훈련 3,600회 이상, 위탁 훈련견 160마리 이상 (2026년 12월 기준)</span></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.faq{display:grid;gap:10px;margin-top:30px;max-width:860px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 20px}
+.faq summary{cursor:pointer;font-weight:700;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";color:var(--brass2);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:0 0 18px;color:var(--soft)}
+</style>
+<section class="band" id="faq">
+  <div class="wrap">
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details open><summary>호텔 요금은 1박 기준인가요, 1일 기준인가요?</summary><p>호텔 요금은 박이 아닌 일 단위로, 맡기는 날과 데려가는 날을 모두 포함해 계산합니다. 예를 들어 금요일에 맡기고 토요일에 데려가시면 1박이지만 2일 요금(금 6만원 + 토 7만원 = 13만원)이고, 당일에 맡기고 데려가시면 1일 요금입니다. 평일은 6만원, 주말과 공휴일은 7만원이며 훈련 호텔과 치매로 인한 배변 케어, 심한 공격성 등 추가 케어가 필요한 경우는 하루 9만원입니다. 노령견은 케어 내용에 따라 달라지니 상세 금액은 문의해 주세요.</p></details>
+      <details><summary>호텔 입실·퇴실은 몇 시에 할 수 있나요?</summary><p>오전 9시부터 오후 9시 사이에 가능합니다. 입실, 퇴실 시간은 미리 공유해 주세요.</p></details>
+      <details><summary>애견유치원이나 놀이방도 운영하나요?</summary><p>운영하지 않습니다. 정원 5마리의 100% 예약제로, 맡겨진 아이들에게만 집중합니다.</p></details>
+      <details><summary>겁이 많거나 사회성이 낮은 아이도 맡길 수 있나요?</summary><p>네. 성향에 따라 공간을 나누고 쉬는 시간과 함께하는 시간을 조절합니다. 상담 때 아이 성향을 자세히 알려 주세요.</p></details>
+      <details><summary>위탁훈련은 바로 입소할 수 있나요?</summary><p>동시 입소를 5마리로 제한해 1달 이상 기다리실 수 있습니다.</p></details>
+      <details><summary>훈련 후 집에 오면 다시 원래대로 돌아가지 않나요?</summary><p>위탁훈련에는 보호자 교육 2회가 포함됩니다. 반려견만 바뀌어서는 오래가지 않기 때문에, 보호자님이 같은 방식으로 이어가실 수 있게 알려드립니다.</p></details>
+      <details><summary>문의할 때 무엇을 알려 드리면 되나요?</summary><p>견종, 나이, 몸무게, 고민되는 행동, 사시는 지역을 문자나 카톡으로 남겨 주세요. 훈련 중에는 바로 답하기 어려워 순서대로 당일 안에 답장드립니다.</p></details>
+    </div>
+  </div>
+</section>
+
+<style>
+.visit{background:var(--g);color:#f3ecdf}
+.vw{display:grid;gap:32px}
+@media(min-width:900px){.vw{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.info{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:14px 22px;margin:26px 0 0}
+.info dt{color:var(--brass);font-weight:700}
+.info dd{margin:0;color:#e2e9e4}
+.cbox{background:#fbf8f2;color:#1b2a22;border-radius:22px;padding:28px;display:grid;gap:12px;align-content:start}
+.cbox h3{font-size:24px;font-weight:800}
+.cbox .btn{width:100%}
+.c1{background:#173a2b;color:#fff}.c2{border-color:#173a2b;color:#173a2b}
+.tel{font-size:clamp(28px,3.4vw,36px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+footer{background:#0d2219;color:#9fb0a6;font-size:14px;padding:28px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+<section class="band visit" id="visit">
+  <div class="wrap vw">
+    <div>
+      <h2>오시는 길</h2>
+      <dl class="info">
+        <dt>주소</dt><dd>서울 송파구 송파대로22길 10, 태공빌딩 101호</dd>
+        <dt>지하철</dt><dd>8호선 문정역에서 걸어서 3분</dd>
+        <dt>운영</dt><dd><span class="nw">오전 9시 ~ 오후 9시</span>, 100% 예약제</dd>
+        <dt>주차</dt><dd>건물 기계식 주차 이용. 대형 SUV는 야외 주차 1대 가능</dd>
+      </dl>
+    </div>
+    <div class="cbox">
+      <h3>상담 문의</h3>
+      <span class="tel">010-8256-6934</span>
+      <a class="btn c1" href="tel:01082566934">전화 걸기</a>
+      <a class="btn c2" href="https://booking.naver.com/booking/6/bizes/869392">네이버 예약</a>
+      <a class="btn c2" href="https://blog.naver.com/prodog94130">블로그에서 더 보기</a>
+      <p class="note" style="margin:0;color:#5d5442">훈련 중에는 전화를 받기 어려울 수 있어요. 문자나 카톡을 남겨 주시면 당일 안에 답장드립니다.</p>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>프로독 반려견훈련소 · 애견호텔 · 대표 최연정</span><span>서울 송파구 송파대로22길 10, 태공빌딩 101호 · 010-8256-6934</span></div></footer>
+
+<script>
+{
+const POSTS=__POSTS__;
+const TOP={all:'전체',bark:'짖음',hotel:'애견호텔',walk:'산책·줄당김',social:'사회화·겁',puppy:'퍼피',potty:'배변',bite:'공격성·입질',sep:'분리불안',etc:'훈련 이야기'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+$('statPosts').textContent=POSTS.length+'편';
+
+/* scene rooms */
+const DOGS=[['lie','#e8dcc6'],['sit','#c9a27a'],['curl','#f3eee5'],['sit','#e8dcc6'],['lie','#5a4436']];
+let r='';for(let i=0;i<5;i++){const x=40+i*108,[k,c]=DOGS[i];const dog=k==='sit'?`<use href="#sit" color="${c}" transform="translate(22 92) scale(.3)"/>`:`<use href="#${k}" color="${c}"/>`;r+=`<g transform="translate(${x} 214)"><line x1="50" y1="-214" x2="50" y2="-34" stroke="#c39a55" stroke-opacity=".45"/><path d="M38 -34h24l6 14h-36z" fill="#c39a55"/><ellipse cx="50" cy="-18" rx="16" ry="5" fill="#f6dfaa" opacity=".8"/><use href="#arch" fill="#0e271c"/><use href="#arch" fill="url(#room)" transform="translate(8 10) scale(.84 .94)"/>${dog}<rect x="-6" y="168" width="112" height="6" fill="#c39a55" opacity=".7"/></g>`}
+r+='<rect width="600" height="420" fill="url(#glow)"/>';
+$('rooms').innerHTML=r;
+
+/* schedule */
+const SCH=[['9:00','아침 산책과 운동'],['10:00','식사 후 휴식'],['11:00','실내 훈련'],['12:00','휴식과 놀이'],['13:00','실내 훈련, 산책 훈련'],['15:00','휴식과 놀이'],['16:00','실내 훈련, 어질리티'],['18:00','휴식과 놀이'],['19:00','빗질, 귀 청소, 발톱 등 위생 관리'],['20:00','저녁 산책과 운동'],['21:00','식사 후 취침']];
+$('tl').innerHTML=SCH.map(([t,w])=>`<li><span>${t}</span><em>${w}</em></li>`).join('');
+
+/* calculator */
+const HOL=new Set(['2026-12-25','2027-01-01','2027-02-06','2027-02-07','2027-02-08','2027-02-09','2027-03-01','2027-05-05','2027-05-13','2027-06-06','2027-08-15','2027-08-16','2027-09-14','2027-09-15','2027-09-16','2027-10-03','2027-10-04','2027-10-09','2027-10-11','2027-12-25','2027-12-27']);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const won=n=>n.toLocaleString('ko-KR')+'원';
+const WD='일월화수목금토';
+const now=new Date();const base=new Date(now.getFullYear(),now.getMonth(),now.getDate()+((5-now.getDay()+7)%7||7));
+$('cin').value=ymd(base);$('cout').value=ymd(new Date(base.getFullYear(),base.getMonth(),base.getDate()+3));
+let over={};
+function nightsList(){const a=parse($('cin').value),b=parse($('cout').value),out=[];if(isNaN(a)||isNaN(b))return out;for(let d=new Date(a);d<=b&&out.length<60;d.setDate(d.getDate()+1)){const k=ymd(d);const auto=d.getDay()===0||d.getDay()===6||HOL.has(k);out.push({k,d:new Date(d),we:k in over?over[k]:auto,hol:HOL.has(k)})}return out}
+function calc(){
+  const kind=document.querySelector('input[name=kind]:checked').value;
+  const L=nightsList();
+  $('nights').innerHTML=L.length?L.map(n=>`<button type="button" class="${n.we?'we':''}" data-k="${n.k}" aria-pressed="${n.we}">${n.d.getMonth()+1}/${n.d.getDate()} (${WD[n.d.getDay()]})<small>${n.we?(n.hol?'공휴일':'주말·공휴일'):'평일'}</small></button>`).join(''):'<span class="note" style="color:#5d5442">데려가는 날을 맡기는 날과 같거나 이후로 골라 주세요.</span>';
+  let rows=[],total=0;
+  if(kind==='basic'){const w=L.filter(n=>n.we).length,d=L.length-w;if(d)rows.push([`평일 ${d}일 × 6만원`,d*60000]);if(w)rows.push([`주말·공휴일 ${w}일 × 7만원`,w*70000])}
+  else{rows.push([`${kind==='train'?'훈련 호텔':'추가 케어'} ${L.length}일 × 9만원`,L.length*90000])}
+  total=rows.reduce((s,r)=>s+r[1],0);
+  $('rRows').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${won(r[1])}</td></tr>`).join('');
+  $('rTotal').textContent=won(total);
+  $('rSum').textContent=L.length?`예상 요금 · ${L.length}일`:'예상 요금';
+}
+$('nights').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;const cur=b.getAttribute('aria-pressed')==='true';over[k]=!cur;calc()});
+['cin','cout'].forEach(id=>$(id).addEventListener('change',()=>{if($('cout').value<$('cin').value){$('cout').value=$('cin').value}calc()}));
+$('types').addEventListener('change',calc);
+calc();
+
+/* stories */
+let topic='all',shown=12;
+const cnt={all:POSTS.length};POSTS.forEach(p=>cnt[p[3]]=(cnt[p[3]]||0)+1);
+$('chips').innerHTML=Object.keys(TOP).filter(k=>cnt[k]).map(k=>`<button type="button" data-t="${k}" aria-pressed="${k==='all'}">${TOP[k]}<span>${cnt[k]}</span></button>`).join('');
+function list(){
+  const q=$('q').value.trim().toLowerCase();
+  const L=POSTS.filter(p=>(topic==='all'||p[3]===topic)&&(!q||p[0].toLowerCase().includes(q)));
+  $('plist').innerHTML=L.slice(0,shown).map(p=>{const t=p[0].replace(/^\[[^\]]*\]\s*/,'');const tag=(p[0].match(/^\[([^\]]*)\]/)||[])[1]||TOP[p[3]];return `<li><a href="https://blog.naver.com/prodog94130/${esc(p[2])}"><b>${esc(t)}</b><small><i>${esc(tag)}</i><span>${esc(p[1].replace(/-/g,'.'))}</span></small></a></li>`}).join('');
+  $('empty').hidden=L.length>0;$('more').hidden=L.length<=shown;
+}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;topic=b.dataset.t;shown=12;document.querySelectorAll('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));list()});
+$('q').addEventListener('input',()=>{shown=12;list()});
+$('more').addEventListener('click',()=>{shown+=12;list()});
+list();
+}
+</script>
+</body>
+</html>
