@@ -1,0 +1,127 @@
+{
+const POSTS=window.POSTS||[];
+const TOP={all:'전체',bark:'짖음',hotel:'애견호텔',walk:'산책·줄당김',social:'사회화·겁',puppy:'퍼피',potty:'배변',bite:'공격성·입질',sep:'분리불안',etc:'훈련 이야기'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const POOL={bark:3,hotel:7,walk:3,social:3,puppy:2,potty:2,bite:2,sep:2,etc:3};
+const pos={};POSTS.forEach(p=>{pos[p[3]]=(pos[p[3]]||0);p.ix=pos[p[3]]++});
+const local=p=>`images/th-${p[3]}-${p.ix%(POOL[p[3]]||1)}.jpg`;
+const tcard=p=>{const t=p[0].replace(/^\[[^\]]*\]\s*/,'');const tag=(p[0].match(/^\[([^\]]*)\]/)||[])[1]||TOP[p[3]];const src=p[4]||local(p);return `<li><a href="https://blog.naver.com/prodog94130/${esc(p[2])}"><img src="${esc(src)}" data-fb="${local(p)}" alt="" loading="lazy" referrerpolicy="no-referrer"><div class="tx"><i>${esc(tag)}</i><b>${esc(t)}</b><span>${esc(p[1].replace(/-/g,'.'))}</span></div></a></li>`};
+document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset.fb&&t.src.indexOf(t.dataset.fb)<0)t.src=t.dataset.fb},true);
+const card=p=>{const t=p[0].replace(/^\[[^\]]*\]\s*/,'');const tag=(p[0].match(/^\[([^\]]*)\]/)||[])[1]||TOP[p[3]];return `<li><a href="https://blog.naver.com/prodog94130/${esc(p[2])}"><b>${esc(t)}</b><small><i>${esc(tag)}</i><span>${esc(p[1].replace(/-/g,'.'))}</span></small></a></li>`};
+
+/* photo strip */
+if($('track')){const STRIP=['도보와 람보','호텔 방','창가 훈련','호텔 휴식','매트 훈련','리드줄 훈련','훈련 후 휴식','도보·람보·보키'];const s=STRIP.map((l,i)=>`<div class="ph${i===7?' w':''}" data-src="images/strip-${i+1}.jpg" data-label="${l} 사진"></div>`).join('');$('track').innerHTML=s+s}
+
+/* photos */
+document.querySelectorAll('.ph[data-src]').forEach(el=>{const im=new Image();im.onload=()=>{el.style.backgroundImage=`url("${el.dataset.src}")`;el.classList.add('on')};im.src=el.dataset.src});
+
+/* five rooms */
+if($('rooms')){const DOGS=[['lie','#e8dcc6'],['sit','#c9a27a'],['curl','#f3eee5'],['sit','#e8dcc6'],['lie','#5a4436']];let r='';for(let i=0;i<5;i++){const x=40+i*108,[k,c]=DOGS[i];const dog=k==='sit'?`<use href="#sit" color="${c}" transform="translate(22 92) scale(.3)"/>`:`<use href="#${k}" color="${c}"/>`;r+=`<g transform="translate(${x} 214)"><line x1="50" y1="-74" x2="50" y2="-34" stroke="#c39a55" stroke-opacity=".45"/><path d="M38 -34h24l6 14h-36z" fill="#c39a55"/><ellipse cx="50" cy="-18" rx="16" ry="5" fill="#f6dfaa" opacity=".8"/><use href="#arch" fill="#0e271c"/><use href="#arch" fill="url(#room)" transform="translate(8 10) scale(.84 .94)"/>${dog}<rect x="-6" y="168" width="112" height="6" fill="#c39a55" opacity=".7"/></g>`}r+='<rect y="140" width="600" height="280" fill="url(#glow)"/>';$('rooms').innerHTML=r}
+
+/* reviews */
+if($('rvt')&&window.REVIEWS){
+const R=window.REVIEWS;
+const rc=(r,i)=>`<button type="button" class="rc" data-i="${i}"><img src="images/review-${i+1}.jpg" alt="" loading="lazy"><span class="rcb"><i>${esc(r.s)}</i><b>${esc(r.h)}</b><span class="rct">${esc(r.t)}</span><small>네이버 지도 리뷰 · ${esc(r.n)}님 · ${esc(r.d)}</small></span></button>`;
+const html=R.map(rc).join('');$('rvt').innerHTML=html+html.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" ');
+const open=i=>{const r=R[i];$('rvmi').src=`images/review-${i+1}.jpg`;$('rvms').textContent=r.s;$('rvmh').textContent=r.h;$('rvmt').textContent=r.t;$('rvmn').textContent=`네이버 지도 리뷰 · ${r.n}님 · ${r.d}`;$('rvm').hidden=false;$('rvx').focus()};
+const close=()=>{$('rvm').hidden=true};
+$('rvt').addEventListener('click',e=>{const b=e.target.closest('.rc');if(b)open(+b.dataset.i)});
+$('rvx').addEventListener('click',close);
+$('rvm').addEventListener('click',e=>{if(e.target===$('rvm'))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rvm').hidden)close()});
+}
+
+/* latest on home */
+if($('latest'))$('latest').innerHTML=POSTS.slice(0,6).map(tcard).join('');
+
+/* issue shortcuts */
+if($('issues')){const ICON={bark:'<path d="M4 10v4h3l5 4V6L7 10H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>',sep:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',walk:'<circle cx="7" cy="17" r="3"/><path d="M10 15l8-9M15 6h3v3"/>',potty:'<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h5"/>',social:'<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c1-3 3-4 5-4s4 1 5 4M11 19c1-3 3-4 5-4s4 1 5 4"/>',bite:'<path d="M4 8c3-3 13-3 16 0v4c-3 3-13 3-16 0z"/><path d="M8 8v3l1.5-1.5L11 11V8M13 8v3l1.5-1.5L16 11V8"/>',puppy:'<circle cx="12" cy="13" r="6"/><path d="M7 9L5 4l5 3M17 9l2-5-5 3"/><circle cx="10" cy="13" r=".8" fill="currentColor"/><circle cx="14" cy="13" r=".8" fill="currentColor"/>'};
+const ISS=[['bark','짖음'],['sep','분리불안'],['walk','산책·줄당김'],['potty','배변'],['social','사회화·겁'],['bite','공격성·입질'],['puppy','퍼피']];
+$('issues').innerHTML=ISS.map(([k,l])=>`<a href="stories.html#${k}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>${l} 후기</a>`).join('')}
+
+/* schedule */
+if($('tl')){const SCH=[['9:00','아침 산책과 운동'],['10:00','식사 후 휴식'],['11:00','실내 훈련'],['12:00','휴식과 놀이'],['13:00','실내 훈련, 산책 훈련'],['15:00','휴식과 놀이'],['16:00','실내 훈련, 어질리티'],['18:00','휴식과 놀이'],['19:00','빗질, 귀 청소, 발톱 등 위생 관리'],['20:00','저녁 산책과 운동'],['21:00','식사 후 취침']];$('tl').innerHTML=SCH.map(([t,w])=>`<li><b>${t}</b><span>${w}</span></li>`).join('')}
+
+/* calculator */
+if($('calc')){
+const HOL=new Set(['2026-12-25','2027-01-01','2027-02-06','2027-02-07','2027-02-08','2027-02-09','2027-03-01','2027-05-05','2027-05-13','2027-06-06','2027-08-15','2027-08-16','2027-09-14','2027-09-15','2027-09-16','2027-10-03','2027-10-04','2027-10-09','2027-10-11','2027-12-25','2027-12-27']);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const won=n=>n.toLocaleString('ko-KR')+'원';
+const WD='일월화수목금토';
+const fmt=d=>`${d.getMonth()+1}월 ${d.getDate()}일 (${WD[d.getDay()]})`;
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+let s=new Date(today.getFullYear(),today.getMonth(),today.getDate()+((5-today.getDay()+7)%7||7));
+let e=new Date(s.getFullYear(),s.getMonth(),s.getDate()+2);
+let view=new Date(s.getFullYear(),s.getMonth(),1);
+const n={s:1,l:0};
+const isWe=d=>d.getDay()===0||d.getDay()===6||HOL.has(ymd(d));
+const months=()=>matchMedia('(min-width:640px)').matches?2:1;
+function month(m){
+  const y=m.getFullYear(),mo=m.getMonth(),first=new Date(y,mo,1).getDay(),days=new Date(y,mo+1,0).getDate();
+  let h=`<div class="mon"><h4>${y}년 ${mo+1}월</h4><div class="g7">`+[...WD].map(w=>`<span class="dw">${w}</span>`).join('');
+  for(let i=0;i<first;i++)h+='<span></span>';
+  for(let dd=1;dd<=days;dd++){const d=new Date(y,mo,dd),k=ymd(d),c=[];
+    if(d.getDay()===0)c.push('sun');else if(d.getDay()===6)c.push('sat');if(HOL.has(k))c.push('hol');
+    if(s&&+d===+s)c.push('s');if(e&&+d===+e)c.push('e');if(s&&e&&d>s&&d<e)c.push('in');
+    h+=`<button type="button" class="dy ${c.join(' ')}" data-k="${k}" ${d<today?'disabled':''} aria-label="${fmt(d)}${HOL.has(k)?' 공휴일':''}" aria-pressed="${c.includes('s')||c.includes('e')}">${dd}</button>`}
+  return h+'</div></div>';
+}
+function drawCal(){
+  const k=months();let h='';for(let i=0;i<k;i++)h+=month(new Date(view.getFullYear(),view.getMonth()+i,1));
+  $('cal').innerHTML=h;
+  $('calPrev').disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);
+}
+function calc(){
+  drawCal();
+  $('tIn').textContent=s?fmt(s):'날짜 선택';$('tOut').textContent=e?fmt(e):'날짜 선택';
+  $('wbIn').classList.toggle('on',!s||(s&&e));$('wbOut').classList.toggle('on',!!s&&!e);
+  $('nS').textContent=n.s;$('nL').textContent=n.l;
+  document.querySelectorAll('.stp button').forEach(b=>{b.disabled=b.dataset.d==='-1'?n[b.dataset.k]===0:n.s+n.l>=5});
+  const rows=[];let days=0,we=0;
+  if(s&&e){for(let d=new Date(s);d<=e;d.setDate(d.getDate()+1)){days++;if(isWe(d))we++}}
+  const wd=days-we,dogs=n.s+n.l;
+  if(!s||!e){$('rSum').textContent='예상 요금';$('rTotal').textContent='—';$('rRows').innerHTML=`<tr><td>${s?'데려가는 날을 눌러 주세요':'맡기는 날을 눌러 주세요'}</td><td></td></tr>`;return}
+  if(!dogs){$('rSum').textContent=`예상 요금 · ${days}일`;$('rTotal').textContent='—';$('rRows').innerHTML='<tr><td>반려견을 1마리 이상 골라 주세요</td><td></td></tr>';return}
+  const add=(lab,c,d,p)=>{if(c&&d)rows.push([`${lab} ${c}마리 × ${d}일 × ${p/10000}만원`,c*d*p])};
+  add('소형견 평일',n.s,wd,60000);add('소형견 주말·공휴일',n.s,we,70000);
+  add('대형견 평일',n.l,wd,70000);add('대형견 주말·공휴일',n.l,we,80000);
+  if($('optTrain').checked)add('훈련 추가',dogs,days,30000);
+  $('rRows').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${won(r[1])}</td></tr>`).join('');
+  $('rTotal').textContent=won(rows.reduce((t,r)=>t+r[1],0));
+  $('rSum').textContent=`예상 요금 · ${days}일 (평일 ${wd}일, 주말·공휴일 ${we}일)`;
+}
+$('cal').addEventListener('click',ev=>{const b=ev.target.closest('.dy');if(!b||b.disabled)return;const [y,m,d]=b.dataset.k.split('-').map(Number);const t=new Date(y,m-1,d);
+  if(!s||e){s=t;e=null}else if(t<s){s=t}else{e=t}calc()});
+$('wbIn').addEventListener('click',()=>{s=null;e=null;calc()});
+$('wbOut').addEventListener('click',()=>{if(s){e=null;calc()}});
+$('calPrev').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);drawCal()});
+$('calNext').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);drawCal()});
+document.querySelector('.dogs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const v=n[b.dataset.k]+Number(b.dataset.d);if(v<0||(Number(b.dataset.d)>0&&n.s+n.l>=5))return;n[b.dataset.k]=v;calc()});
+$('optTrain').addEventListener('change',calc);
+const mq=matchMedia('(min-width:640px)');const onMq=()=>drawCal();mq.addEventListener?mq.addEventListener('change',onMq):mq.addListener(onMq);
+calc();
+}
+
+/* stories */
+if($('cats')){
+const ORDER=['bark','sep','walk','potty','social','bite','puppy','hotel','etc'];
+const cnt={};POSTS.forEach(p=>cnt[p[3]]=(cnt[p[3]]||0)+1);
+$('cats').innerHTML=ORDER.filter(k=>cnt[k]).map(k=>`<a class="catc" href="#${k}"><img src="images/th-${k}-0.jpg" alt=""><div><b>${TOP[k]}</b><span>${cnt[k]}개의 이야기</span></div></a>`).join('');
+let list=[],shown=12;
+const render=()=>{$('plist').innerHTML=list.slice(0,shown).map(tcard).join('');$('empty').hidden=list.length>0;$('more').hidden=list.length<=shown};
+const route=()=>{
+  const q=$('q').value.trim().toLowerCase(),k=location.hash.slice(1);
+  if(q){list=POSTS.filter(p=>p[0].toLowerCase().includes(q));$('lvTitle').textContent=`‘${$('q').value.trim()}’ 검색 결과`;}
+  else if(TOP[k]&&k!=='all'){list=POSTS.filter(p=>p[3]===k);$('lvTitle').textContent=`${TOP[k]} 이야기`;}
+  else{$('catView').hidden=false;$('listView').hidden=true;return}
+  $('lvCount').textContent=`${list.length}개의 글`;$('catView').hidden=true;$('listView').hidden=false;shown=12;render();
+};
+$('back').addEventListener('click',e=>{e.preventDefault();$('q').value='';try{history.replaceState(null,'',location.pathname)}catch(_){location.hash=''}route()});
+$('more').addEventListener('click',()=>{shown+=12;render()});
+$('q').addEventListener('input',route);
+window.addEventListener('hashchange',()=>{$('q').value='';route();scrollTo({top:$('q').getBoundingClientRect().top+scrollY-90})});
+route();
+}
+}
