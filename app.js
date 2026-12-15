@@ -1,3 +1,4 @@
+window.track=function(n,p){try{if(window.gtag)gtag('event',n,p)}catch(_){}};
 {
 const POSTS=window.POSTS||[];
 const TOP={all:'전체',bark:'짖음',hotel:'애견호텔',walk:'산책·줄당김',social:'사회화·겁',puppy:'퍼피',potty:'배변',bite:'공격성·입질',sep:'분리불안',etc:'훈련 이야기'};
@@ -55,7 +56,7 @@ const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.g
 let s=new Date(today.getFullYear(),today.getMonth(),today.getDate()+((5-today.getDay()+7)%7||7));
 let e=new Date(s.getFullYear(),s.getMonth(),s.getDate()+2);
 let view=new Date(s.getFullYear(),s.getMonth(),1);
-const n={s:1,l:0};
+const n={s:1,l:0};let msg='',gaT;
 const isWe=d=>d.getDay()===0||d.getDay()===6||HOL.has(ymd(d));
 const months=()=>matchMedia('(min-width:640px)').matches?2:1;
 function month(m){
@@ -79,7 +80,7 @@ function calc(){
   $('wbIn').classList.toggle('on',!s||(s&&e));$('wbOut').classList.toggle('on',!!s&&!e);
   $('nS').textContent=n.s;$('nL').textContent=n.l;
   document.querySelectorAll('.stp button').forEach(b=>{b.disabled=b.dataset.d==='-1'?n[b.dataset.k]===0:n.s+n.l>=5});
-  const rows=[];let days=0,we=0;
+  const rows=[];let days=0,we=0;msg='';$('smsBtn').href='sms:01082566934';
   if(s&&e){for(let d=new Date(s);d<=e;d.setDate(d.getDate()+1)){days++;if(isWe(d))we++}}
   const wd=days-we,dogs=n.s+n.l;
   if(!s||!e){$('rSum').textContent='예상 요금';$('rTotal').textContent='—';$('rRows').innerHTML=`<tr><td>${s?'데려가는 날을 눌러 주세요':'맡기는 날을 눌러 주세요'}</td><td></td></tr>`;return}
@@ -90,7 +91,13 @@ function calc(){
   if($('optTrain').checked)add('훈련 추가',dogs,days,30000);
   $('rRows').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${won(r[1])}</td></tr>`).join('');
   $('rTotal').textContent=won(rows.reduce((t,r)=>t+r[1],0));
+  const total=rows.reduce((t,r)=>t+r[1],0);
   $('rSum').textContent=`예상 요금 · ${days}일 (평일 ${wd}일, 주말·공휴일 ${we}일)`;
+  const md=d=>`${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})`;
+  const dogTxt=[n.s?`소형견 ${n.s}마리`:'',n.l?`대형견 ${n.l}마리`:''].filter(Boolean).join(', ');
+  msg=`[프로독 애견호텔 문의]\n날짜: ${md(s)} ~ ${md(e)} (${days}일)\n반려견: ${dogTxt}${$('optTrain').checked?'\n훈련 추가: 예':''}\n예상 요금: ${won(total)}\n\n반려견 이름/견종/나이:\n몸무게:\n전달 사항:`;
+  $('smsBtn').href='sms:01082566934?&body='+encodeURIComponent(msg);
+  clearTimeout(gaT);gaT=setTimeout(()=>track('hotel_calc',{checkin:ymd(s),checkout:ymd(e),days,small:n.s,large:n.l,training:$('optTrain').checked?'yes':'no',value:total,currency:'KRW'}),2500);
 }
 $('cal').addEventListener('click',ev=>{const b=ev.target.closest('.dy');if(!b||b.disabled)return;const [y,m,d]=b.dataset.k.split('-').map(Number);const t=new Date(y,m-1,d);
   if(!s||e){s=t;e=null}else if(t<s){s=t}else{e=t}calc()});
@@ -100,6 +107,8 @@ $('calPrev').addEventListener('click',()=>{view=new Date(view.getFullYear(),view
 $('calNext').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);drawCal()});
 document.querySelector('.dogs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const v=n[b.dataset.k]+Number(b.dataset.d);if(v<0||(Number(b.dataset.d)>0&&n.s+n.l>=5))return;n[b.dataset.k]=v;calc()});
 $('optTrain').addEventListener('change',calc);
+$('smsBtn').addEventListener('click',ev=>{if(!msg){ev.preventDefault();return}track('hotel_sms',{})});
+$('copyBtn').addEventListener('click',async()=>{const m=msg||'[프로독 애견호텔 문의]\n날짜:\n반려견:';try{await navigator.clipboard.writeText(m)}catch(_){const a=document.createElement('textarea');a.value=m;document.body.append(a);a.select();document.execCommand('copy');a.remove()}$('copyMsg').hidden=false;track('hotel_copy',{})});
 const mq=matchMedia('(min-width:640px)');const onMq=()=>drawCal();mq.addEventListener?mq.addEventListener('change',onMq):mq.addListener(onMq);
 calc();
 }

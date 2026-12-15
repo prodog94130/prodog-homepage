@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap">
-<link rel="stylesheet" href="style.css?v=202612151135">
+<link rel="stylesheet" href="style.css?v=202612151140">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/icon-180.png">
 </head>
@@ -76,7 +76,9 @@
         <div class="big" id="rTotal">0원</div>
         <table><tbody id="rRows"></tbody></table>
         <p class="note" style="margin:0">호텔 요금은 박이 아닌 일 단위예요. 맡기는 날과 데려가는 날을 모두 포함해 하루씩 계산해요. 소형견을 금요일에 맡기고 토요일에 데려가시면 2일(금 6만원 + 토 7만원)이에요.</p>
-        <a class="btn" href="https://booking.naver.com/booking/6/bizes/869392">네이버 예약으로 날짜 문의</a>
+        <a class="btn" id="smsBtn" href="sms:01082566934">이 내용으로 문자 문의</a>
+        <div class="smsx"><button type="button" id="copyBtn">문의 내용 복사</button><a href="https://booking.naver.com/booking/6/bizes/869392">네이버 예약으로 문의</a></div>
+        <p class="snote" id="copyMsg" hidden>복사했어요. 010-8256-6934로 문자나 카카오톡에 붙여 넣어 보내 주세요.</p>
       </div>
     </div>
   </div>
@@ -93,7 +95,7 @@
   </div>
 </footer>
 <script src="posts.js"></script>
-<script src="reviews.js?v=202612151135"></script>
-<script src="app.js?v=202612151135"></script>
+<script src="reviews.js?v=202612151140"></script>
+<script src="app.js?v=202612151140"></script>
 </body>
 </html>
