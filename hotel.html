@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=202612151122">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/icon-180.png">
 </head>
@@ -63,8 +63,8 @@
           <p class="note legend">토요일, 일요일, 공휴일(빨간 날)은 주말·공휴일 요금이 적용돼요.</p>
         </div>
         <div class="dogs">
-          <div class="cnt"><div><b>소형견</b><small>평일 6만원 · 주말·공휴일 7만원</small></div><div class="stp"><button type="button" data-k="s" data-d="-1" aria-label="소형견 줄이기">−</button><output id="nS">1</output><button type="button" data-k="s" data-d="1" aria-label="소형견 늘리기">+</button></div></div>
-          <div class="cnt"><div><b>대형견</b><small>평일 7만원 · 주말·공휴일 8만원</small></div><div class="stp"><button type="button" data-k="l" data-d="-1" aria-label="대형견 줄이기">−</button><output id="nL">0</output><button type="button" data-k="l" data-d="1" aria-label="대형견 늘리기">+</button></div></div>
+          <div class="cnt"><div><b>소형견 <i class="kg">15kg 이하</i></b><small>평일 6만원 · 주말·공휴일 7만원</small></div><div class="stp"><button type="button" data-k="s" data-d="-1" aria-label="소형견 줄이기">−</button><output id="nS">1</output><button type="button" data-k="s" data-d="1" aria-label="소형견 늘리기">+</button></div></div>
+          <div class="cnt"><div><b>대형견 <i class="kg">15kg 초과</i></b><small>평일 7만원 · 주말·공휴일 8만원</small></div><div class="stp"><button type="button" data-k="l" data-d="-1" aria-label="대형견 줄이기">−</button><output id="nL">0</output><button type="button" data-k="l" data-d="1" aria-label="대형견 늘리기">+</button></div></div>
         </div>
         <fieldset class="opt"><legend>선택 사항</legend>
           <label><input type="checkbox" id="optTrain">훈련 추가<b>마리당 1일 3만원</b></label>
@@ -80,7 +80,7 @@
       </div>
     </div>
   </div>
-</section><section class="sec"><div class="wrap"><span class="lab" style="text-align:center">FAQ</span><h2 style="text-align:center">자주 묻는 질문</h2><div class="faq"><details><summary>호텔 요금은 1박 기준인가요, 1일 기준인가요?</summary><p>호텔 요금은 박이 아닌 일 단위로, 맡기는 날과 데려가는 날을 모두 포함해 계산합니다. 예를 들어 소형견을 금요일에 맡기고 토요일에 데려가시면 1박이지만 2일 요금(금 6만원 + 토 7만원 = 13만원)이고, 당일에 맡기고 데려가시면 1일 요금입니다. 소형견은 평일 6만원, 주말·공휴일 7만원, 대형견은 평일 7만원, 주말·공휴일 8만원이며, 훈련을 추가하면 마리당 하루 3만원이 더해집니다. 노령견은 케어 정도에 따라 금액이 달라지니 상세 금액은 따로 문의해 주세요.</p></details>
+</section><section class="sec"><div class="wrap"><span class="lab" style="text-align:center">FAQ</span><h2 style="text-align:center">자주 묻는 질문</h2><div class="faq"><details><summary>호텔 요금은 1박 기준인가요, 1일 기준인가요?</summary><p>호텔 요금은 박이 아닌 일 단위로, 맡기는 날과 데려가는 날을 모두 포함해 계산합니다. 예를 들어 소형견을 금요일에 맡기고 토요일에 데려가시면 1박이지만 2일 요금(금 6만원 + 토 7만원 = 13만원)이고, 당일에 맡기고 데려가시면 1일 요금입니다. 소형견(15kg 이하)은 평일 6만원, 주말·공휴일 7만원, 대형견(15kg 초과)은 평일 7만원, 주말·공휴일 8만원이며, 훈련을 추가하면 마리당 하루 3만원이 더해집니다. 노령견은 케어 정도에 따라 금액이 달라지니 상세 금액은 따로 문의해 주세요.</p></details>
 <details><summary>호텔 입실·퇴실은 몇 시에 할 수 있나요?</summary><p>오전 9시부터 오후 9시 사이에 가능합니다. 입실, 퇴실 시간은 미리 공유해 주세요.</p></details>
 <details><summary>애견유치원이나 놀이방도 운영하나요?</summary><p>운영하지 않습니다. 정원 5마리의 100% 예약제로, 맡겨진 아이들에게만 집중합니다.</p></details>
 <details><summary>겁이 많거나 사회성이 낮은 아이도 맡길 수 있나요?</summary><p>네. 성향에 따라 공간을 나누고 쉬는 시간과 함께하는 시간을 조절합니다. 상담 때 아이 성향을 자세히 알려 주세요.</p></details></div></div></section>
@@ -93,7 +93,7 @@
   </div>
 </footer>
 <script src="posts.js"></script>
-<script src="reviews.js"></script>
-<script src="app.js"></script>
+<script src="reviews.js?v=202612151122"></script>
+<script src="app.js?v=202612151122"></script>
 </body>
 </html>
