@@ -8,7 +8,12 @@ BLOG = 'prodog94130'
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 POSTS_JS = ROOT / 'posts.js'
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; prodog-homepage-bot)', 'Accept-Language': 'ko-KR,ko;q=0.9'}
-SKIP_CATS = {'공지사항', '훈련소 소개', '훈련소장 소개'}
+SKIP_CATS = {'공지사항', '훈련소 소개', '훈련소장 소개', '프로독 소개', '훈련 프로그램', '정리 중'}
+# 블로그 카테고리 → 홈페이지 주제 (블로그 카테고리를 우선으로 씁니다)
+CAT_TOPIC = {'애견호텔': 'hotel', '노령견 호텔': 'hotel', '실내 짖음': 'bark', '산책 줄당김, 짖음': 'walk',
+             '공격성 입질': 'bite', '배변': 'potty', '분리불안': 'sep', '사회성, 예민': 'social',
+             '퍼피 기본교육': 'puppy', '기타 노하우': 'etc'}
+TOPIC_MAP = ROOT / 'scripts' / 'topic_map.json'   # 기존 글의 카테고리 정리 결과 {글번호: 주제}
 TOPICS = [('hotel', ['호텔']), ('puppy', ['퍼피', '새끼', '아기']), ('sep', ['분리불안', '문 닫으면 우는', '낑']),
           ('bark', ['짖음', '짖는']), ('walk', ['산책', '줄당김', '줄이']), ('potty', ['배변']),
           ('social', ['사회화', '사회성', '겁']), ('bite', ['공격', '입질', '무는', '물림', '피가'])]
@@ -85,11 +90,17 @@ def main():
         for title, date, log_no, cat in from_rss():
             if log_no in known or cat in SKIP_CATS:
                 continue
-            posts.append([title, date, log_no, topic(title), ''])
+            posts.append([title, date, log_no, CAT_TOPIC.get(cat) or topic(title), ''])
             known.add(log_no)
             added += 1
     except Exception as e:
         print('RSS 읽기 실패:', e)
+
+    if TOPIC_MAP.exists():
+        tm = json.loads(TOPIC_MAP.read_text(encoding='utf-8'))
+        for p in posts:
+            if str(p[2]) in tm:
+                p[3] = tm[str(p[2])]
 
     filled = tried = 0
     for p in posts:
