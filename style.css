@@ -255,9 +255,9 @@ a.more{width:max-content}
 .catc div{position:absolute;inset:auto 0 0 0;padding:48px 20px 16px;background:linear-gradient(transparent,rgba(8,24,16,.78))}
 .catc b{display:block;font-size:22px;font-weight:800}
 .catc span{font-size:14px;opacity:.92}
-.tgrid{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:26px 20px}
+.tgrid{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:30px 24px}@media(max-width:860px){.tgrid{grid-template-columns:repeat(2,1fr);gap:22px 14px}}
 .tgrid a{display:flex;flex-direction:column;text-decoration:none;height:100%}
-.tgrid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:var(--bg2);display:block;transition:transform .3s}
+.tgrid img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;background:var(--bg2);display:block;transition:transform .3s}
 .tgrid a:hover img{transform:translateY(-3px)}
 .tgrid .tx{padding:12px 2px 0;display:grid;gap:4px}
 .tgrid i{font-style:normal;color:var(--g2);font-weight:700;font-size:13px}
