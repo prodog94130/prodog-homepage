@@ -10,11 +10,11 @@ POSTS_JS = ROOT / 'posts.js'
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; prodog-homepage-bot)', 'Accept-Language': 'ko-KR,ko;q=0.9'}
 SKIP_CATS = {'공지사항', '훈련소 소개', '훈련소장 소개', '프로독 소개', '훈련 프로그램', '정리 중'}
 # 블로그 카테고리 → 홈페이지 주제 (블로그 카테고리를 우선으로 씁니다)
-CAT_TOPIC = {'애견호텔': 'hotel', '노령견 호텔': 'hotel', '실내 짖음': 'bark', '산책 줄당김, 짖음': 'walk',
+CAT_TOPIC = {'애견호텔': 'hotel', '노령견 호텔': 'senior', '실내 짖음': 'bark', '산책 줄당김, 짖음': 'walk',
              '공격성 입질': 'bite', '배변': 'potty', '분리불안': 'sep', '사회성, 예민': 'social',
              '퍼피 기본교육': 'puppy', '기타 노하우': 'etc'}
 TOPIC_MAP = ROOT / 'scripts' / 'topic_map.json'   # 기존 글의 카테고리 정리 결과 {글번호: 주제}
-TOPICS = [('hotel', ['호텔']), ('puppy', ['퍼피', '새끼', '아기']), ('sep', ['분리불안', '문 닫으면 우는', '낑']),
+TOPICS = [('senior', ['노견', '노령견']), ('hotel', ['호텔']), ('puppy', ['퍼피', '새끼', '아기']), ('sep', ['분리불안', '문 닫으면 우는', '낑']),
           ('bark', ['짖음', '짖는']), ('walk', ['산책', '줄당김', '줄이']), ('potty', ['배변']),
           ('social', ['사회화', '사회성', '겁']), ('bite', ['공격', '입질', '무는', '물림', '피가'])]
 MAX_THUMB_FETCH = 600   # 한 번 실행에 대표 사진을 찾는 최대 글 수
@@ -101,6 +101,8 @@ def main():
         for p in posts:
             if str(p[2]) in tm:
                 p[3] = tm[str(p[2])]
+            elif p[3] == 'hotel' and any(w in p[0] for w in ('노견', '노령견')):
+                p[3] = 'senior'
 
     filled = tried = 0
     for p in posts:
