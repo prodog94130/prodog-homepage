@@ -117,7 +117,8 @@ calc();
 if($('cats')){
 const ORDER=['bark','potty','sep','bite','social','puppy','walk','hotel','senior'];
 const cnt={};POSTS.forEach(p=>cnt[p[3]]=(cnt[p[3]]||0)+1);
-$('cats').innerHTML=ORDER.filter(k=>cnt[k]).map(k=>`<a class="catc" href="#${k}"><img src="images/th-${k}-0.jpg" alt=""><div><b>${TOP[k]}</b><span>${cnt[k]}개의 이야기</span></div></a>`).join('');
+const CATIMG={};
+$('cats').innerHTML=ORDER.filter(k=>cnt[k]).map(k=>`<a class="catc${CATIMG[k]?' ztop':''}" href="#${k}"><img src="${CATIMG[k]||`images/th-${k}-0.jpg`}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.parentNode.classList.remove('ztop');this.src='images/th-${k}-0.jpg'" alt=""><div><b>${TOP[k]}</b><span>${cnt[k]}개의 이야기</span></div></a>`).join('');
 let list=[],shown=12;
 const render=()=>{$('plist').innerHTML=list.slice(0,shown).map(tcard).join('');$('empty').hidden=list.length>0;$('more').hidden=list.length<=shown};
 const route=()=>{

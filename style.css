@@ -309,3 +309,4 @@ a.more{width:max-content}
 
 .cnt .kg{font-style:normal;font-weight:500;font-size:13px;color:var(--soft);margin-left:4px}
 .smsx{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:14px}.smsx button,.smsx a{background:none;border:0;padding:4px 0;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit;opacity:.85}
+.catc.ztop img{object-position:center top;transform:scale(1.35);transform-origin:center top}.catc.ztop:hover img{transform:scale(1.4)}
