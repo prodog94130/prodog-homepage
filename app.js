@@ -1,10 +1,10 @@
 window.track=function(n,p){try{if(window.gtag)gtag('event',n,p)}catch(_){}};
 {
 const POSTS=window.POSTS||[];
-const TOP={all:'전체',bark:'짖음',hotel:'애견호텔',walk:'산책·줄당김',social:'사회화·겁',puppy:'퍼피',potty:'배변',bite:'공격성·입질',sep:'분리불안',etc:'훈련 이야기'};
+const TOP={all:'전체',bark:'짖음',potty:'배변',sep:'분리불안',bite:'공격성',social:'사회성',puppy:'퍼피',walk:'산책',hotel:'애견호텔',senior:'노령견 호텔',etc:'훈련 이야기'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
-const POOL={bark:3,hotel:7,walk:3,social:3,puppy:2,potty:2,bite:2,sep:2,etc:3};
+const POOL={bark:3,hotel:7,senior:2,walk:3,social:3,puppy:2,potty:2,bite:2,sep:2,etc:3};
 const pos={};POSTS.forEach(p=>{pos[p[3]]=(pos[p[3]]||0);p.ix=pos[p[3]]++});
 const local=p=>`images/th-${p[3]}-${p.ix%(POOL[p[3]]||1)}.jpg`;
 const tcard=p=>{const t=p[0].replace(/^\[[^\]]*\]\s*/,'');const tag=(p[0].match(/^\[([^\]]*)\]/)||[])[1]||TOP[p[3]];const src=p[4]||local(p);return `<li><a href="https://blog.naver.com/prodog94130/${esc(p[2])}"><img src="${esc(src)}" data-fb="${local(p)}" alt="" loading="lazy" referrerpolicy="no-referrer"><div class="tx"><i>${esc(tag)}</i><b>${esc(t)}</b><span>${esc(p[1].replace(/-/g,'.'))}</span></div></a></li>`};
@@ -38,7 +38,7 @@ if($('latest'))$('latest').innerHTML=POSTS.slice(0,6).map(tcard).join('');
 
 /* issue shortcuts */
 if($('issues')){const ICON={bark:'<path d="M4 10v4h3l5 4V6L7 10H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>',sep:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',walk:'<circle cx="7" cy="17" r="3"/><path d="M10 15l8-9M15 6h3v3"/>',potty:'<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h5"/>',social:'<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c1-3 3-4 5-4s4 1 5 4M11 19c1-3 3-4 5-4s4 1 5 4"/>',bite:'<path d="M4 8c3-3 13-3 16 0v4c-3 3-13 3-16 0z"/><path d="M8 8v3l1.5-1.5L11 11V8M13 8v3l1.5-1.5L16 11V8"/>',puppy:'<circle cx="12" cy="13" r="6"/><path d="M7 9L5 4l5 3M17 9l2-5-5 3"/><circle cx="10" cy="13" r=".8" fill="currentColor"/><circle cx="14" cy="13" r=".8" fill="currentColor"/>'};
-const ISS=[['bark','짖음'],['sep','분리불안'],['walk','산책·줄당김'],['potty','배변'],['social','사회화·겁'],['bite','공격성·입질'],['puppy','퍼피']];
+const ISS=[['bark','짖음'],['potty','배변'],['sep','분리불안'],['bite','공격성'],['social','사회성'],['puppy','퍼피'],['walk','산책']];
 $('issues').innerHTML=ISS.map(([k,l])=>`<a href="stories.html#${k}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>${l} 후기</a>`).join('')}
 
 /* schedule */
@@ -115,7 +115,7 @@ calc();
 
 /* stories */
 if($('cats')){
-const ORDER=['bark','sep','walk','potty','social','bite','puppy','hotel','etc'];
+const ORDER=['bark','potty','sep','bite','social','puppy','walk','hotel','senior'];
 const cnt={};POSTS.forEach(p=>cnt[p[3]]=(cnt[p[3]]||0)+1);
 $('cats').innerHTML=ORDER.filter(k=>cnt[k]).map(k=>`<a class="catc" href="#${k}"><img src="images/th-${k}-0.jpg" alt=""><div><b>${TOP[k]}</b><span>${cnt[k]}개의 이야기</span></div></a>`).join('');
 let list=[],shown=12;
