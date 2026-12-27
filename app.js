@@ -89,15 +89,19 @@ function calc(){
   add('소형견 평일',n.s,wd,60000);add('소형견 주말·공휴일',n.s,we,70000);
   add('대형견 평일',n.l,wd,70000);add('대형견 주말·공휴일',n.l,we,80000);
   if($('optTrain').checked)add('훈련 추가',dogs,days,30000);
-  $('rRows').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${won(r[1])}</td></tr>`).join('');
-  $('rTotal').textContent=won(rows.reduce((t,r)=>t+r[1],0));
-  const total=rows.reduce((t,r)=>t+r[1],0);
+  const sub=rows.reduce((t,r)=>t+r[1],0);
+  const rate=days>=20?20:days>=10?10:0;
+  const disc=Math.round(sub*rate/100);
+  if(rate)rows.push([`장기 할인 ${rate}% (${rate===20?'20':'10'}일 이상)`,-disc]);
+  const total=sub-disc;
+  $('rRows').innerHTML=rows.map(r=>`<tr${r[1]<0?' class="disc"':''}><td>${r[0]}</td><td>${r[1]<0?'−'+won(-r[1]):won(r[1])}</td></tr>`).join('');
+  $('rTotal').textContent=won(total);
   $('rSum').textContent=`예상 요금 · ${days}일 (평일 ${wd}일, 주말·공휴일 ${we}일)`;
   const md=d=>`${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})`;
   const dogTxt=[n.s?`소형견 ${n.s}마리`:'',n.l?`대형견 ${n.l}마리`:''].filter(Boolean).join(', ');
-  msg=`[프로독 애견호텔 문의]\n날짜: ${md(s)} ~ ${md(e)} (${days}일)\n반려견: ${dogTxt}${$('optTrain').checked?'\n훈련 추가: 예':''}\n예상 요금: ${won(total)}\n\n반려견 이름/견종/나이:\n몸무게:\n전달 사항:`;
+  msg=`[프로독 애견호텔 문의]\n날짜: ${md(s)} ~ ${md(e)} (${days}일)\n반려견: ${dogTxt}${$('optTrain').checked?'\n훈련 추가: 예':''}\n예상 요금: ${won(total)}${rate?` (장기 할인 ${rate}% 적용)`:''}\n\n반려견 이름/견종/나이:\n몸무게:\n전달 사항:`;
   $('smsBtn').href='sms:01082566934?&body='+encodeURIComponent(msg);
-  clearTimeout(gaT);gaT=setTimeout(()=>track('hotel_calc',{checkin:ymd(s),checkout:ymd(e),days,small:n.s,large:n.l,training:$('optTrain').checked?'yes':'no',value:total,currency:'KRW'}),2500);
+  clearTimeout(gaT);gaT=setTimeout(()=>track('hotel_calc',{checkin:ymd(s),checkout:ymd(e),days,small:n.s,large:n.l,training:$('optTrain').checked?'yes':'no',value:total,discount:rate,currency:'KRW'}),2500);
 }
 $('cal').addEventListener('click',ev=>{const b=ev.target.closest('.dy');if(!b||b.disabled)return;const [y,m,d]=b.dataset.k.split('-').map(Number);const t=new Date(y,m-1,d);
   if(!s||e){s=t;e=null}else if(t<s){s=t}else{e=t}calc()});
